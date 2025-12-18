@@ -1,0 +1,79 @@
+[tool.poetry]
+name = "{{ cookiecutter.project_slug }}"
+version = "0.1.0"
+description = ""
+authors = {{ cookiecutter.authors.split(",")|replace("'", '"') }}
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = ">=3.11,<4.0"
+allure-pytest = ">=2.15.0,<3.0.0"
+pydantic = ">=2.12.4,<3.0.0"
+pytest-telegram-notifier = ">=1.4.0,<2.0.0"
+pytest = ">=9.0.1,<10.0.0"
+pyhamcrest = ">=2.1.0,<3.0.0"
+pytelegrambotapi = ">=4.29.1,<5.0.0"
+telebot = ">=0.0.5,<0.0.6"
+distconfig3 = ">=1.0.1,<2.0.0"
+faker = ">=38.2.0,<39.0.0"
+six = ">=1.17.0,<2.0.0"
+structlog = ">=25.5.0,<26.0.0"
+toml = ">=0.10.2,<0.11.0"
+vyper-config = ">=1.2.1,<2.0.0"
+httpx = ">=0.28.1,<0.29.0"
+pytest-asyncio = ">=1.3.0,<2.0.0"
+curlify2 = ">=2.0.0,<3.0.0"
+swagger-coverage = {url = "https://github.com/ponomarev-iv1986/swagger-coverage-py/archive/refs/heads/master.zip"}
+restcodegen = "^1.2.0"
+
+[tool.poetry.group.lint.dependencies]
+ruff = "^0.14.6"
+mypy = "^1.19.0"
+
+[tool.ruff]
+exclude = [
+    ".bzr",
+    ".direnv",
+    ".eggs",
+    ".git",
+    ".git-rewrite",
+    ".hg",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
+    ".nox",
+    ".pants.d",
+    ".pyenv",
+    ".pytest_cache",
+    ".pytype",
+    ".ruff_cache",
+    ".svn",
+    ".tox",
+    ".venv",
+    ".vscode",
+    "__pypackages__",
+    "_build",
+    "buck-out",
+    "build",
+    "dist",
+    "node_modules",
+    "site-packages",
+    "venv",
+    "dm_api_account_inst",
+]
+line-length = 120
+target-version = "py311"
+
+[build-system]
+requires = ["poetry-core>=1.0.0,<2.0.0"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.pytest.ini_options]
+addopts = """
+    -v
+    --alluredir=allure-results
+    --clean-alluredir
+    --telegram-notifier
+    --telegram-notifier-config-file=telegram-notifier-config.ini
+"""
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
