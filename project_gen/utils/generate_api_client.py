@@ -1,3 +1,6 @@
+import shutil
+
+from constants import PACKAGE_PATH
 from project_gen.utils.utils import run_command
 
 
@@ -28,6 +31,13 @@ def generate_api(
     if templates:
         command.extend(["-t", templates])
     run_command(command)
+
+
+def move_files(package_name: str) -> None:
+    if (PACKAGE_PATH / package_name).is_dir():
+        shutil.rmtree(PACKAGE_PATH / package_name)
+    shutil.move(f"{package_name}/{package_name}", PACKAGE_PATH / package_name)
+    shutil.rmtree(package_name)
 
 
 if __name__ == "__main__":

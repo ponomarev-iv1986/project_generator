@@ -4,15 +4,11 @@ import shutil
 
 import requests
 
-from constants import OPEN_API_GENERATOR_CLI_PATH, OPEN_API_GENERATOR_CLI_DOWNLOAD_PATH
+from constants import OPEN_API_GENERATOR_CLI_PATH, OPEN_API_GENERATOR_CLI_DOWNLOAD_PATH, OPEN_API_GENERATOR_DOWNLOAD_URL
 
 
 def download() -> None:
-    url = (
-        "https://repo1.maven.org/maven2/org/openapitools/"
-        "openapi-generator-cli/7.17.0/openapi-generator-cli-7.17.0.jar"
-    )
-    with requests.get(url, stream=True, timeout=100, verify=False) as response:
+    with requests.get(OPEN_API_GENERATOR_DOWNLOAD_URL, stream=True, timeout=100, verify=False) as response:
         response.raise_for_status()
         with open(OPEN_API_GENERATOR_CLI_DOWNLOAD_PATH, "wb") as f:
             for chunk in response.iter_content(chunk_size=1024):
