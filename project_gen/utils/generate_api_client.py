@@ -1,4 +1,5 @@
 import shutil
+from pathlib import Path
 
 from constants import PACKAGE_PATH
 from project_gen.utils.utils import run_command
@@ -40,11 +41,24 @@ def move_files(package_name: str) -> None:
     shutil.rmtree(package_name)
 
 
-if __name__ == "__main__":
-    generate_api(
-        path_to_jar="./openapi-generator-cli-7.17.0.jar",
-        package_name="new_package",
-        swagger_url="http://swagger_url/swagger.json",
-        output_dir="./new_package",
-        templates="/path_to_open_api_generator_templates",
-    )
+def replace_imports_in_files(directory: Path, package_name: str) -> None:
+    from_search_pattern = f"from {package_name}"
+    import_search_pattern = f"import {package_name}"
+    replace_pattern = f"clients.http.{package_name}"
+
+    for file_path in directory.rglob("*.py"):
+        with open(file_path, "r", encoding="utf-8") as file:
+            lines = file.readlines()
+
+        updated_lines = []
+        for line in lines:
+            line = line.replace(from_search_pattern, f"from {replace_pattern}")
+            line = line.replace(import_search_pattern, f"import {replace_pattern}")
+            line = line.replace(
+                f"klass = getattr({package_name}.models, klass)",
+                f"klass = getattr(clients.http.{package_name}.models, klass)",
+            )
+            updated_lines.append(line)
+
+        with open(file_path, "w", encoding="utf-8") as file:
+            file.writelines(updated_lines)
