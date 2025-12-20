@@ -3,7 +3,7 @@ from pathlib import Path
 
 import toml
 
-from project_gen.constants import PACKAGE_PATH, BASE_DIR, OPEN_API_GENERATOR_CLI_PATH
+from project_gen.constants import PACKAGE_PATH, BASE_DIR, OPEN_API_GENERATOR_CLI_PATH, WORKING_DIR
 from project_gen.utils.utils import run_command
 
 
@@ -39,7 +39,7 @@ def generate_api(
 def move_files(package_name: str) -> None:
     if (PACKAGE_PATH / package_name).is_dir():
         shutil.rmtree(PACKAGE_PATH / package_name)
-    shutil.move(BASE_DIR / package_name / package_name, PACKAGE_PATH / package_name)
+    shutil.move(WORKING_DIR / package_name / package_name, PACKAGE_PATH / package_name)
     shutil.rmtree(package_name)
 
 
@@ -77,7 +77,7 @@ def generate(templates: str | None = None) -> None:
             path_to_jar=str(OPEN_API_GENERATOR_CLI_PATH),
             package_name=package_name,
             swagger_url=swagger_url,
-            output_dir=str(BASE_DIR / package_name),
+            output_dir=str(WORKING_DIR / package_name),
             templates=templates,
         )
         move_files(package_name)
