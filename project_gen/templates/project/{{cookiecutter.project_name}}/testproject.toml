@@ -1,0 +1,9 @@
+#[[http]]
+#service_name = "service_name_1"
+#swagger = "http://url_to_swagger_1/swagger.json"
+#
+#[[http]]
+#service_name = "service_name_2"
+#swagger = "http://url_to_swagger_2/swagger.json"
+#
+#...
