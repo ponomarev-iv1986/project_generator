@@ -22,3 +22,10 @@ def download() -> None:
             os.chmod(OPEN_API_GENERATOR_CLI_DOWNLOAD_PATH, 0o755)
 
     shutil.move(OPEN_API_GENERATOR_CLI_DOWNLOAD_PATH, OPEN_API_GENERATOR_CLI_PATH)
+
+
+def init() -> None:
+    if not OPEN_API_GENERATOR_CLI_PATH.exists():
+        download()
+
+    print("Downloaded OpenAPI Generator")
