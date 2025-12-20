@@ -1,7 +1,7 @@
 import shutil
 from pathlib import Path
 
-from constants import PACKAGE_PATH, BASE_DIR
+from project_gen.constants import PACKAGE_PATH, BASE_DIR
 from project_gen.utils.utils import run_command
 
 

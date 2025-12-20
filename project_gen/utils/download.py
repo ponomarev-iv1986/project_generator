@@ -4,7 +4,7 @@ import shutil
 
 import requests
 
-from constants import OPEN_API_GENERATOR_CLI_PATH, OPEN_API_GENERATOR_CLI_DOWNLOAD_PATH, OPEN_API_GENERATOR_DOWNLOAD_URL
+from project_gen.constants import OPEN_API_GENERATOR_CLI_PATH, OPEN_API_GENERATOR_CLI_DOWNLOAD_PATH, OPEN_API_GENERATOR_DOWNLOAD_URL
 
 
 def download() -> None:
