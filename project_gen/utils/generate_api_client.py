@@ -3,7 +3,7 @@ from pathlib import Path
 
 import toml
 
-from project_gen.constants import PACKAGE_PATH, BASE_DIR, OPEN_API_GENERATOR_CLI_PATH, WORKING_DIR
+from project_gen.constants import PACKAGE_PATH, OPEN_API_GENERATOR_CLI_PATH, WORKING_DIR
 from project_gen.utils.utils import run_command
 
 

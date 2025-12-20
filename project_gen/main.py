@@ -7,8 +7,6 @@ from project_gen.utils.utils import setup
 
 
 @click.group()
-
-
 def cli() -> None: ...
 
 

@@ -46,7 +46,7 @@ def create_project(template: str | None = None) -> None:
     user_email, authors = get_git_user_info()
     remote = get_git_repository_info()
     print(f"{authors} <{user_email}>")
-    parent_dir = Path().cwd()
+    parent_dir = Path().cwd().parent
     extra_context = {
         "project_name": remote,
         "repository_name": remote,
