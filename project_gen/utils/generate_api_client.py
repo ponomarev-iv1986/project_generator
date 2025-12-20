@@ -1,7 +1,9 @@
 import shutil
 from pathlib import Path
 
-from project_gen.constants import PACKAGE_PATH, BASE_DIR
+import toml
+
+from project_gen.constants import PACKAGE_PATH, BASE_DIR, OPEN_API_GENERATOR_CLI_PATH
 from project_gen.utils.utils import run_command
 
 
@@ -62,3 +64,21 @@ def replace_imports_in_files(directory: Path, package_name: str) -> None:
 
         with open(file_path, "w", encoding="utf-8") as file:
             file.writelines(updated_lines)
+
+
+def generate(templates: str | None = None) -> None:
+    with open("testproject.toml") as config_file:
+        config = toml.load(config_file)
+
+    for http_service in config["http"]:
+        package_name = http_service["service_name"].replace("-", "_")
+        swagger_url = http_service["swagger"]
+        generate_api(
+            path_to_jar=str(OPEN_API_GENERATOR_CLI_PATH),
+            package_name=package_name,
+            swagger_url=swagger_url,
+            output_dir=str(BASE_DIR / package_name),
+            templates=templates,
+        )
+        move_files(package_name)
+        replace_imports_in_files(PACKAGE_PATH, package_name)
