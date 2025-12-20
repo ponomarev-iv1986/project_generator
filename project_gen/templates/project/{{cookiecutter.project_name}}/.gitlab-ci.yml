@@ -1,0 +1,7 @@
+include:
+  - project: "aqa-engineer1/common-pipe"
+    file: "/qa/.common-qa-pipeline.yml"
+    ref: main
+
+variables:
+  SWAGGER_URL: "http://ссылка_на_swagger.json"
