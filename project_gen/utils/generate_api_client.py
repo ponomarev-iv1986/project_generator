@@ -1,7 +1,7 @@
 import shutil
 from pathlib import Path
 
-from constants import PACKAGE_PATH
+from constants import PACKAGE_PATH, BASE_DIR
 from project_gen.utils.utils import run_command
 
 
@@ -37,7 +37,7 @@ def generate_api(
 def move_files(package_name: str) -> None:
     if (PACKAGE_PATH / package_name).is_dir():
         shutil.rmtree(PACKAGE_PATH / package_name)
-    shutil.move(f"{package_name}/{package_name}", PACKAGE_PATH / package_name)
+    shutil.move(BASE_DIR / package_name / package_name, PACKAGE_PATH / package_name)
     shutil.rmtree(package_name)
 
 
