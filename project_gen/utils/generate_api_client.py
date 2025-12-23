@@ -3,7 +3,7 @@ from pathlib import Path
 
 import toml
 
-from project_gen.constants import PACKAGE_PATH, OPEN_API_GENERATOR_CLI_PATH, WORKING_DIR
+from project_gen.constants import PACKAGE_PATH, OPEN_API_GENERATOR_CLI_PATH, WORKING_DIR, OPEN_API_GEN_TEMPLATES_PATH
 from project_gen.utils.utils import run_command
 
 
@@ -69,6 +69,9 @@ def replace_imports_in_files(directory: Path, package_name: str) -> None:
 def generate(templates: str | None = None) -> None:
     with open("testproject.toml") as config_file:
         config = toml.load(config_file)
+
+    if not templates:
+        templates = str(OPEN_API_GEN_TEMPLATES_PATH)
 
     for http_service in config["http"]:
         package_name = http_service["service_name"].replace("-", "_")

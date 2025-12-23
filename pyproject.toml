@@ -1,5 +1,5 @@
 [tool.poetry]
-name = "project-generator"
+name = "project_gen"
 version = "0.1.0"
 description = ""
 authors = ["Иван Пономарев <panama.piv@yandex.ru>"]

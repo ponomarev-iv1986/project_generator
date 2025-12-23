@@ -18,8 +18,9 @@ def setup_command(template: str | None) -> None:
 
 
 @cli.command("generate")
-def generate_command() -> None:
-    generate()
+@click.option("--template", "-t", required=False, default=None)
+def generate_command(template: str | None) -> None:
+    generate(templates=template)
 
 
 @cli.command("init")
