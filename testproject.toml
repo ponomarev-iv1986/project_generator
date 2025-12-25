@@ -1,0 +1,7 @@
+[[http]]
+service_name = "dm_api_account"
+swagger = "http://185.185.143.231:5051/swagger/Account/swagger.json"
+
+[[http]]
+service_name = "dm_api_forum"
+swagger = "http://185.185.143.231:5051/swagger/Forum/swagger.json"

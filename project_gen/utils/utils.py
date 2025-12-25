@@ -4,6 +4,8 @@ from pathlib import Path
 
 from cookiecutter.main import cookiecutter
 
+from project_gen.constants import COOKIECUTTER_TEMPLATES_PATH
+
 
 def run_command(command: list[str]) -> str:
     print("Run command: ", " ".join(command))
@@ -36,13 +38,15 @@ def get_git_repository_info() -> str:
     return remote
 
 
-def create_project(template: str = "gh:ponomarev-iv1986/autotests_project_strucuture_template") -> None:
+def create_project(template: str | None = None) -> None:
+    if not template:
+        template = str(COOKIECUTTER_TEMPLATES_PATH)
     print("Creating project")
     check_git_repository()
     user_email, authors = get_git_user_info()
     remote = get_git_repository_info()
     print(f"{authors} <{user_email}>")
-    parent_dir = Path().cwd()
+    parent_dir = Path().cwd().parent
     extra_context = {
         "project_name": remote,
         "repository_name": remote,
@@ -57,6 +61,10 @@ def create_project(template: str = "gh:ponomarev-iv1986/autotests_project_strucu
         extra_context=extra_context,
     )
     print("Project created")
+
+
+def setup(template: str | None = None) -> None:
+    create_project(template)
 
 
 if __name__ == "__main__":
